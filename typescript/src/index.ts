@@ -1,0 +1,1 @@
+console.log("Frondio AI Lab started!");
