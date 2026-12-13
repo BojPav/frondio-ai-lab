@@ -1,24 +1,25 @@
-import dotenv from "dotenv";
-import OpenAI from "openai";
 
-// Load .env from the repository root
-dotenv.config({ path: "../.env" });
+import { analyzeProject } from "./modules/project-analyzer/analyzer.js";
 
-const apiKey = process.env.OPENAI_API_KEY;
+const projectDescription = `
+Build a task management application for small software development teams.
 
-if (!apiKey) {
-  throw new Error("OPENAI_API_KEY is missing. Check your .env file.");
-}
+Users should be able to create projects, invite team members,
+create and assign tasks, set deadlines, and track project progress.
 
-const openai = new OpenAI({ apiKey });
+The application should have authentication, role-based access,
+a dashboard, and email notifications.
+`;
 
 async function main() {
-  const response = await openai.responses.create({
-    model: process.env.OPENAI_MODEL ?? "gpt-6.2-sol",
-    input: "Hello! Introduce yourself in one short sentence.",
-  });
+  console.log("Analyzing project...\n");
 
-  console.log(response.output_text);
+  const analysis = await analyzeProject(projectDescription);
+
+  console.log(JSON.stringify(analysis, null, 2));
 }
 
-main().catch(console.error);
+main().catch((error: unknown) => {
+  console.error("Application error:", error);
+  process.exitCode = 1;
+});
