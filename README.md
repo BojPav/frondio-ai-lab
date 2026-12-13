@@ -80,9 +80,9 @@ Each implementation focuses on:
 
 Developed as part of my professional transition from Senior Full Stack Development towards AI Engineering and AI Application Development.
 
-**By [Bojan Pavlović](https://github.com/USERNAME)**
+**By [Bojan Pavlović](https://github.com/bojpav)**
 
-[GitHub](https://github.com/USERNAME) · [Frondio](https://frondio.com)
+[GitHub](https://github.com/bojpav) · [Frondio](https://frondio.com)
 
 ---
 
