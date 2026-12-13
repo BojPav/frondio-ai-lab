@@ -1,4 +1,4 @@
-
+import { projectDescriptionSchema } from "./schema.js";
 import { zodTextFormat } from "openai/helpers/zod";
 import { env, openai } from "../../config/env.js";
 import { projectAnalysisSchema } from "./schema.js";
@@ -7,6 +7,8 @@ import type { ProjectAnalysis } from "../../types/project.js";
 export async function analyzeProject(
   projectDescription: string,
 ): Promise<ProjectAnalysis> {
+  const validatedDescription =
+    projectDescriptionSchema.parse(projectDescription);
   const response = await openai.responses.parse({
     model: env.openaiModel,
     input: [
@@ -17,7 +19,7 @@ export async function analyzeProject(
       },
       {
         role: "user",
-        content: projectDescription,
+        content: validatedDescription,
       },
     ],
     text: {

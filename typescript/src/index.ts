@@ -1,7 +1,7 @@
 
 import { analyzeProject } from "./modules/project-analyzer/analyzer.js";
 
-const projectDescription = `
+const projectDescription = ` 
 Build a task management application for small software development teams.
 
 Users should be able to create projects, invite team members,
@@ -12,10 +12,9 @@ a dashboard, and email notifications.
 `;
 
 async function main() {
-  console.log("Analyzing project...\n");
-
   const analysis = await analyzeProject(projectDescription);
 
+  console.log("Analysis completed!\n");
   console.log(JSON.stringify(analysis, null, 2));
 }
 
